@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>跨年人格测试 · LAST NIGHT 2027</title>
+  <meta name="description" content="五道题，三十秒，测出你的 2027 跨年人格：气氛组长、倒数导演、松弛感大师，还是灵感夜猫？">
+  <meta name="theme-color" content="#06070d">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ffd27a'/%3E%3Cstop offset='.55' stop-color='%23ff4fa3'/%3E%3Cstop offset='1' stop-color='%237b61ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%2306070d'/%3E%3Cpath d='M32 9c1.4 10.4 7.6 16.6 18 18-10.4 1.4-16.6 7.6-18 18-1.4-10.4-7.6-16.6-18-18 10.4-1.4 16.6-7.6 18-18Z' fill='url(%23g)'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body data-page="quiz">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header__inner">
+      <a class="logo" href="index.html" aria-label="LAST NIGHT 2027 首页">
+        <span class="logo__mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 1.5c.8 6 4.5 9.7 10.5 10.5C16.5 12.8 12.8 16.5 12 22.5 11.2 16.5 7.5 12.8 1.5 12 7.5 11.2 11.2 7.5 12 1.5Z" fill="currentColor"/></svg></span>
+        <span class="logo__text">LAST NIGHT</span>
+        <span class="logo__year">2027</span>
+      </a>
+      <nav class="main-nav" aria-label="主导航">
+        <a href="index.html" data-nav="home">首页</a>
+        <a href="wishes.html" data-nav="wishes">登机牌</a>
+        <a href="fireworks.html" data-nav="fireworks">烟花实验室</a>
+        <a href="arcade.html" data-nav="arcade">游乐场</a>
+        <a href="quiz.html" data-nav="quiz" class="is-active">跨年人格</a>
+      </nav>
+      <div class="header__actions">
+        <a class="header__cta" href="wishes.html">领取登机牌 <svg class="icon icon--arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero page-hero--quiz">
+      <div class="page-hero__bg" aria-hidden="true"></div>
+      <div class="container">
+        <p class="kicker reveal">04 / VIBE CHECK</p>
+        <h1 class="page-title reveal">今晚的你，<br><em>是哪种跨年选手？</em></h1>
+        <p class="page-lead reveal" style="--delay:.08s">五道题，三十秒。测出你的 2027 跨年人格。没有好坏，只有谁来负责把气氛搞起来。</p>
+      </div>
+    </section>
+
+    <section class="section quiz-section" id="quiz">
+      <div class="container">
+        <div class="quiz-shell reveal" id="quizShell">
+          <div class="quiz-view" id="quizView">
+            <div class="quiz-top">
+              <span class="quiz-top__no" id="quizNo">QUESTION 01 / 05</span>
+              <span class="quiz-top__pct" id="quizPct">20%</span>
+            </div>
+            <div class="quiz-progress" aria-hidden="true"><span id="quizBar"></span></div>
+            <h2 class="quiz-question" id="quizQuestion">跨年夜 20:00，你通常在？</h2>
+            <div class="quiz-options" id="quizOptions" role="group" aria-labelledby="quizQuestion"></div>
+            <div class="quiz-foot">
+              <button class="quiz-back" id="quizBack" type="button" disabled><span aria-hidden="true">←</span> 上一题</button>
+              <span class="quiz-foot__hint">选一个最像你的答案，自动进入下一题</span>
+            </div>
+          </div>
+
+          <div class="quiz-result" id="quizResult" hidden>
+            <div class="result-card" id="resultCard">
+              <div class="result-card__top">
+                <span class="result-card__kicker">YOUR 2027 NYE PERSONA</span>
+                <span class="result-card__code" id="resCode">TYPE 01</span>
+              </div>
+              <div class="result-card__hero">
+                <div class="result-card__icon" id="resIcon" aria-hidden="true"></div>
+                <div class="result-card__names">
+                  <span class="result-card__en" id="resEn">The Hype Captain</span>
+                  <h2 class="result-card__name" id="resName">气氛组长</h2>
+                </div>
+                <div class="result-card__match"><b id="resMatch">96%</b><span>匹配度</span></div>
+              </div>
+              <p class="result-card__desc" id="resDesc"></p>
+              <div class="result-card__traits" id="resTraits"></div>
+              <div class="result-card__recipe">
+                <span class="result-card__label">你的跨年配方 · TONIGHT'S RECIPE</span>
+                <div class="recipe-list" id="resRecipes"></div>
+              </div>
+              <p class="result-card__line" id="resLine"></p>
+              <div class="result-card__actions">
+                <button class="btn btn--primary" id="resCopy" type="button">复制我的结果</button>
+                <button class="btn btn--ghost" id="resRetry" type="button">再测一次 <span aria-hidden="true">↻</span></button>
+              </div>
+              <p class="result-card__foot" id="resFoot">把结果发给今晚一起跨年的人，看看谁是气氛组长。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a class="logo" href="index.html" aria-label="LAST NIGHT 2027 首页">
+            <span class="logo__mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 1.5c.8 6 4.5 9.7 10.5 10.5C16.5 12.8 12.8 16.5 12 22.5 11.2 16.5 7.5 12.8 1.5 12 7.5 11.2 11.2 7.5 12 1.5Z" fill="currentColor"/></svg></span>
+            <span class="logo__text">LAST NIGHT</span>
+            <span class="logo__year">2027</span>
+          </a>
+          <p>一场发生在浏览器里的跨年派对。<br>没有年终总结，只有烟花、音乐和一点点好运。</p>
+        </div>
+        <div class="footer__cols">
+          <div class="footer__col">
+            <span class="footer__label">EXPLORE</span>
+            <a href="index.html">首页</a>
+            <a href="wishes.html">2027 登机牌</a>
+            <a href="fireworks.html">烟花实验室</a>
+            <a href="arcade.html">跨年游乐场</a>
+            <a href="quiz.html">跨年人格测试</a>
+          </div>
+          <div class="footer__col">
+            <span class="footer__label">TONIGHT</span>
+            <a href="index.html#schedule">今晚时间表</a>
+            <a href="index.html#radio">今晚歌单</a>
+            <a href="wishes.html#wall">愿望墙</a>
+            <a href="arcade.html#wheel">好运转盘</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer__word" aria-hidden="true">SEE YOU IN 2027</div>
+      <div class="footer__bottom">
+        <span>© 2026—2027 LAST NIGHT · 跨年特别企划</span>
+        <span>音乐、烟花与彩纸均由浏览器实时生成 · 建议佩戴耳机</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/core.js"></script>
+  <script src="assets/quiz.js"></script>
+</body>
+</html>

@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LAST NIGHT 2027 · 把今晚过成新年的开场白</title>
+  <meta name="description" content="LAST NIGHT 2027 —— 一场发生在浏览器里的跨年派对。倒计时、登机牌、烟花实验室、好运转盘、关键词老虎机、跨年人格测试，还有三首实时合成的原创 BGM。">
+  <meta name="theme-color" content="#06070d">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ffd27a'/%3E%3Cstop offset='.55' stop-color='%23ff4fa3'/%3E%3Cstop offset='1' stop-color='%237b61ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%2306070d'/%3E%3Cpath d='M32 9c1.4 10.4 7.6 16.6 18 18-10.4 1.4-16.6 7.6-18 18-1.4-10.4-7.6-16.6-18-18 10.4-1.4 16.6-7.6 18-18Z' fill='url(%23g)'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <canvas id="fxCanvas" aria-hidden="true"></canvas>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header__inner">
+      <a class="logo" href="index.html" aria-label="LAST NIGHT 2027 首页">
+        <span class="logo__mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 1.5c.8 6 4.5 9.7 10.5 10.5C16.5 12.8 12.8 16.5 12 22.5 11.2 16.5 7.5 12.8 1.5 12 7.5 11.2 11.2 7.5 12 1.5Z" fill="currentColor"/></svg></span>
+        <span class="logo__text">LAST NIGHT</span>
+        <span class="logo__year">2027</span>
+      </a>
+      <nav class="main-nav" aria-label="主导航">
+        <a href="index.html" data-nav="home" class="is-active">首页</a>
+        <a href="wishes.html" data-nav="wishes">登机牌</a>
+        <a href="fireworks.html" data-nav="fireworks">烟花实验室</a>
+        <a href="arcade.html" data-nav="arcade">游乐场</a>
+        <a href="quiz.html" data-nav="quiz">跨年人格</a>
+      </nav>
+      <div class="header__actions">
+        <a class="header__cta" href="wishes.html">领取登机牌 <svg class="icon icon--arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ====================== HERO ====================== -->
+    <section class="hero" id="top" aria-label="LAST NIGHT 2027 跨年倒计时">
+      <div class="hero__orb" aria-hidden="true"></div>
+      <div class="hero__watermark" aria-hidden="true">2027</div>
+      <svg class="hero__skyline" viewBox="0 0 1440 240" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#141833"/>
+            <stop offset="1" stop-color="#05060c"/>
+          </linearGradient>
+          <linearGradient id="skyRim" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="rgba(123,97,255,.0)"/>
+            <stop offset=".35" stop-color="rgba(255,79,163,.55)"/>
+            <stop offset=".65" stop-color="rgba(255,210,122,.6)"/>
+            <stop offset="1" stop-color="rgba(85,230,255,0)"/>
+          </linearGradient>
+        </defs>
+        <g fill="url(#skyGrad)">
+          <rect x="0" y="170" width="58" height="70"/><rect x="62" y="132" width="44" height="108"/><rect x="110" y="158" width="66" height="82"/><rect x="180" y="98" width="46" height="142"/><rect x="230" y="146" width="72" height="94"/><rect x="306" y="118" width="38" height="122"/><rect x="348" y="168" width="84" height="72"/><rect x="438" y="78" width="52" height="162"/><rect x="494" y="140" width="62" height="100"/><rect x="560" y="110" width="42" height="130"/><rect x="608" y="156" width="96" height="84"/><rect x="710" y="88" width="48" height="152"/><rect x="762" y="128" width="58" height="112"/><rect x="824" y="64" width="44" height="176"/><rect x="872" y="148" width="76" height="92"/><rect x="954" y="106" width="42" height="134"/><rect x="1000" y="166" width="88" height="74"/><rect x="1094" y="120" width="52" height="120"/><rect x="1150" y="150" width="64" height="90"/><rect x="1220" y="92" width="46" height="148"/><rect x="1270" y="136" width="70" height="104"/><rect x="1344" y="164" width="96" height="76"/>
+        </g>
+        <g fill="rgba(255,224,160,.65)">
+          <rect x="194" y="112" width="4" height="5"/><rect x="208" y="126" width="4" height="5"/><rect x="194" y="140" width="4" height="5"/><rect x="454" y="96" width="4" height="5"/><rect x="470" y="112" width="4" height="5"/><rect x="454" y="132" width="4" height="5"/><rect x="470" y="150" width="4" height="5"/><rect x="726" y="106" width="4" height="5"/><rect x="742" y="122" width="4" height="5"/><rect x="726" y="142" width="4" height="5"/><rect x="840" y="84" width="4" height="5"/><rect x="856" y="100" width="4" height="5"/><rect x="840" y="120" width="4" height="5"/><rect x="856" y="140" width="4" height="5"/><rect x="1236" y="110" width="4" height="5"/><rect x="1250" y="128" width="4" height="5"/><rect x="1236" y="148" width="4" height="5"/>
+        </g>
+        <path d="M0 170 H58 V132 H106 V158 H176 V98 H226 V146 H302 V118 H344 V168 H434 V78 H490 V140 H556 V110 H604 V156 H704 V88 H758 V128 H820 V64 H868 V148 H950 V106 H996 V166 H1090 V120 H1146 V150 H1216 V92 H1266 V136 H1340 V164 H1440" fill="none" stroke="url(#skyRim)" stroke-width="1.4"/>
+      </svg>
+
+      <div class="container hero__inner">
+        <div class="hero__copy">
+          <p class="hero__eyebrow reveal">
+            <span class="live-dot" aria-hidden="true"></span>
+            2026.12.31 THU
+            <span class="hero__eyebrow-sep" aria-hidden="true"></span>
+            跨年夜 · THE LAST NIGHT
+          </p>
+          <h1 class="hero__title">
+            <span class="line"><span>今晚，把 <b class="num">2026</b></span></span>
+            <span class="line"><span><em>漂亮翻篇。</em></span></span>
+          </h1>
+          <p class="hero__lead reveal" style="--delay:.34s">
+            不写年终总结，不立 flag。先放一场烟花，领一张去 2027 的登机牌，再把音量调到刚刚好。
+          </p>
+          <div class="hero__actions reveal" style="--delay:.44s">
+            <button class="btn btn--primary" id="partyBtn" type="button">
+              <span class="eq-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span id="partyBtnLabel">开始今晚的派对</span>
+            </button>
+            <a class="btn btn--ghost" href="wishes.html">
+              领取 2027 登机牌
+              <svg class="icon icon--arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+          <p class="hero__quick reveal" style="--delay:.52s">
+            <a href="fireworks.html">或者，先去烟花实验室看看 <span aria-hidden="true">↗</span></a>
+          </p>
+        </div>
+
+        <aside class="count-card reveal" style="--delay:.26s" aria-label="距离 2027 年的倒计时">
+          <div class="count-card__top">
+            <span class="count-card__label" id="clockLabel">COUNTDOWN TO 2027</span>
+            <span class="live-pill"><i aria-hidden="true"></i> LIVE</span>
+          </div>
+          <div class="countdown" id="countdown" role="timer" aria-live="off">
+            <div class="cd"><span class="cd__num" id="cdDays">00</span><span class="cd__unit">DAYS<small>天</small></span></div>
+            <div class="cd"><span class="cd__num" id="cdHours">00</span><span class="cd__unit">HRS<small>时</small></span></div>
+            <div class="cd"><span class="cd__num" id="cdMinutes">00</span><span class="cd__unit">MIN<small>分</small></span></div>
+            <div class="cd cd--sec"><span class="cd__num" id="cdSeconds">00</span><span class="cd__unit">SEC<small>秒</small></span></div>
+          </div>
+          <div class="count-card__progress">
+            <div class="progress-meta"><span id="progressLabel">2026 已加载</span><span id="yearProgressText">0.00%</span></div>
+            <div class="progress" role="progressbar" aria-label="2026 年进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="yearProgress"><span id="yearProgressBar"></span></div>
+          </div>
+          <p class="count-card__note">
+            <svg class="icon icon--mini" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c.7 5.6 3.7 8.6 9.3 9.3C15.7 12 12.7 15 12 20.6 11.3 15 8.3 12 2.7 11.3 8.3 10.6 11.3 7.6 12 2Z" fill="currentColor"/></svg>
+            <span id="clockNote">零点一到，这里会自动放一场烟花。</span>
+          </p>
+        </aside>
+      </div>
+
+      <div class="container hero__foot">
+        <a class="scroll-cue" href="#explore"><span class="scroll-cue__line" aria-hidden="true"></span> SCROLL · 今晚去哪</a>
+        <span class="sky-hint">
+          <svg class="icon icon--mini" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c.7 5.6 3.7 8.6 9.3 9.3C15.7 12 12.7 15 12 20.6 11.3 15 8.3 12 2.7 11.3 8.3 10.6 11.3 7.6 12 2Z" fill="currentColor"/></svg>
+          点击夜空，放一束烟花
+        </span>
+      </div>
+    </section>
+
+    <!-- ====================== TICKER ====================== -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <div class="ticker__group"><span>HELLO 2027</span><i>✦</i><span>把 2026 漂亮翻篇</span><i>✦</i><span>NO BAD VIBES</span><i>✦</i><span>今晚不早睡</span><i>✦</i><span>LAST NIGHT</span><i>✦</i><span>烟花自由</span><i>✦</i><span>愿望成真</span><i>✦</i><span>SEE YOU AT MIDNIGHT</span><i>✦</i></div>
+        <div class="ticker__group"><span>HELLO 2027</span><i>✦</i><span>把 2026 漂亮翻篇</span><i>✦</i><span>NO BAD VIBES</span><i>✦</i><span>今晚不早睡</span><i>✦</i><span>LAST NIGHT</span><i>✦</i><span>烟花自由</span><i>✦</i><span>愿望成真</span><i>✦</i><span>SEE YOU AT MIDNIGHT</span><i>✦</i></div>
+        <div class="ticker__group"><span>HELLO 2027</span><i>✦</i><span>把 2026 漂亮翻篇</span><i>✦</i><span>NO BAD VIBES</span><i>✦</i><span>今晚不早睡</span><i>✦</i><span>LAST NIGHT</span><i>✦</i><span>烟花自由</span><i>✦</i><span>愿望成真</span><i>✦</i><span>SEE YOU AT MIDNIGHT</span><i>✦</i></div>
+        <div class="ticker__group"><span>HELLO 2027</span><i>✦</i><span>把 2026 漂亮翻篇</span><i>✦</i><span>NO BAD VIBES</span><i>✦</i><span>今晚不早睡</span><i>✦</i><span>LAST NIGHT</span><i>✦</i><span>烟花自由</span><i>✦</i><span>愿望成真</span><i>✦</i><span>SEE YOU AT MIDNIGHT</span><i>✦</i></div>
+      </div>
+    </div>
+
+    <!-- ====================== EXPLORE ====================== -->
+    <section class="section section--dark explore" id="explore">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="sec-head__no">01</span>
+          <span class="sec-head__kicker">TONIGHT'S MENU</span>
+          <span class="sec-head__rule" aria-hidden="true"></span>
+        </div>
+        <div class="explore__head">
+          <h2 class="display reveal">四个入口，<br><em>随便逛。</em></h2>
+          <p class="section-lead reveal" style="--delay:.08s">不用按顺序来。想许愿就去值机，想热闹就去放烟花，实在无聊，还有三个小游戏和一道人格测试等着你。</p>
+        </div>
+
+        <div class="features">
+          <a class="feature feature--wide reveal" href="wishes.html" style="--a1:#ffd27a;--a2:#ff5e5b;">
+            <div class="feature__content">
+              <div class="feature__meta"><span class="feature__no">01</span><span class="feature__tag">BOARDING PASS</span><span class="feature__go" aria-hidden="true">↗</span></div>
+              <h3>领一张去 2027 的登机牌</h3>
+              <p>填上名字、选个座位、写下随身携带的愿望。生成专属登机牌，下载成图片，再顺手贴到今晚的愿望墙上。</p>
+              <span class="feature__foot">生成登机牌 · 下载 PNG · 愿望墙</span>
+            </div>
+            <div class="feature__art" aria-hidden="true">
+              <div class="art-ticket">
+                <div class="art-ticket__main">
+                  <span class="art-ticket__brand">LAST NIGHT AIRLINES</span>
+                  <strong>2026 <i>→</i> 2027</strong>
+                  <span class="art-ticket__meta">GATE 00:00 · SEAT 7A · 31 DEC 2026</span>
+                  <div class="art-ticket__bars"></div>
+                </div>
+                <div class="art-ticket__stub"><span>BOARDING PASS</span><b>2027</b></div>
+              </div>
+            </div>
+          </a>
+
+          <a class="feature reveal" href="fireworks.html" style="--a1:#ff8a5b;--a2:#ff4fa3;--delay:.06s">
+            <div class="feature__art" aria-hidden="true">
+              <div class="art-burst"><i></i><i></i><i></i></div>
+            </div>
+            <div class="feature__content">
+              <div class="feature__meta"><span class="feature__no">02</span><span class="feature__tag">FIREWORKS LAB</span><span class="feature__go" aria-hidden="true">↗</span></div>
+              <h3>烟花实验室</h3>
+              <p>五种花型、八种颜色、自动烟花秀，还有一颗藏起来的爱心烟花。</p>
+              <span class="feature__foot">点击夜空 · 调配花型 · 解锁成就</span>
+            </div>
+          </a>
+
+          <a class="feature reveal" href="arcade.html" style="--a1:#c8ff5a;--a2:#37d7f5;--delay:.12s">
+            <div class="feature__art" aria-hidden="true">
+              <div class="art-wheel"><span>2027</span></div>
+            </div>
+            <div class="feature__content">
+              <div class="feature__meta"><span class="feature__no">03</span><span class="feature__tag">MIDNIGHT ARCADE</span><span class="feature__go" aria-hidden="true">↗</span></div>
+              <h3>跨年游乐场</h3>
+              <p>转一次 2027 好运转盘，摇三个年度关键词，再测测你的零点反应力。</p>
+              <span class="feature__foot">好运转盘 · 关键词老虎机 · 反应挑战</span>
+            </div>
+          </a>
+
+          <a class="feature feature--wide feature--flip reveal" href="quiz.html" style="--a1:#8b6cff;--a2:#37d7f5;--delay:.06s">
+            <div class="feature__content">
+              <div class="feature__meta"><span class="feature__no">04</span><span class="feature__tag">VIBE CHECK</span><span class="feature__go" aria-hidden="true">↗</span></div>
+              <h3>跨年人格测试</h3>
+              <p>五道题，三十秒。测测今晚的你是气氛组长、倒数导演、松弛感大师，还是灵感夜猫。</p>
+              <span class="feature__foot">5 道题 · 4 种人格 · 可复制结果</span>
+            </div>
+            <div class="feature__art" aria-hidden="true">
+              <div class="art-quiz">
+                <span class="art-quiz__mark">?</span>
+                <span class="art-quiz__chip art-quiz__chip--a">A</span>
+                <span class="art-quiz__chip art-quiz__chip--b">B</span>
+                <span class="art-quiz__chip art-quiz__chip--c">C</span>
+                <span class="art-quiz__chip art-quiz__chip--d">D</span>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================== SCHEDULE ====================== -->
+    <section class="section section--light schedule" id="schedule">
+      <div class="container">
+        <div class="sec-head sec-head--ink reveal">
+          <span class="sec-head__no">02</span>
+          <span class="sec-head__kicker">SET TIMES</span>
+          <span class="sec-head__rule" aria-hidden="true"></span>
+        </div>
+        <div class="schedule__grid">
+          <div class="schedule__intro">
+            <h2 class="display reveal">今晚的<br><em>时间表。</em></h2>
+            <p class="section-lead section-lead--ink reveal" style="--delay:.08s">像音乐节一样安排跨年夜：每个时段只负责一件事，剩下的交给气氛。</p>
+            <div class="now-card reveal" style="--delay:.14s" aria-live="polite">
+              <div class="now-card__top"><span class="now-card__dot" aria-hidden="true"></span><span class="now-card__label" id="nowTime">NOW · 11:45</span></div>
+              <p class="now-card__text" id="nowText">正在计算今晚的进度…</p>
+              <div class="now-card__bar" aria-hidden="true"><span id="nowBar"></span></div>
+            </div>
+          </div>
+
+          <div class="setlist reveal" style="--delay:.1s">
+            <div class="set" data-start="20:00" data-end="22:00">
+              <span class="set__time">20:00</span>
+              <div class="set__body"><h3>预热开场</h3><p>先把歌单打开，把灯光调暗，让身体先进入跨年状态。</p></div>
+              <a class="set__action" href="#radio">听歌单 <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="set" data-start="22:00" data-end="23:30">
+              <span class="set__time">22:00</span>
+              <div class="set__body"><h3>派对正式开始</h3><p>登机牌打印好，愿望贴上墙，今晚的座位先占好。</p></div>
+              <a class="set__action" href="wishes.html">领登机牌 <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="set" data-start="23:30" data-end="23:50">
+              <span class="set__time">23:30</span>
+              <div class="set__body"><h3>烟花实验室开放</h3><p>调好颜色和花型，提前占领零点的夜空。</p></div>
+              <a class="set__action" href="fireworks.html">去放烟花 <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="set" data-start="23:50" data-end="23:59">
+              <span class="set__time">23:50</span>
+              <div class="set__body"><h3>清空烦恼缓存</h3><p>把 2026 的破事留在今年，别打包带走。</p></div>
+              <a class="set__action" href="arcade.html#wheel">转个好运转盘 <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="set" data-start="23:59" data-end="00:00">
+              <span class="set__time">23:59</span>
+              <div class="set__body"><h3>最后一分钟</h3><p>打开倒计时，和重要的人说一句“明年见”。</p></div>
+              <a class="set__action" href="#top">回到倒计时 <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="set" data-start="00:00" data-end="05:00">
+              <span class="set__time">00:00</span>
+              <div class="set__body"><h3>2027 开场</h3><p>烟花、拥抱，以及全新的一页。今晚不散场。</p></div>
+              <button class="set__action" type="button" data-open-finale>预览烟花 <span aria-hidden="true">↗</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================== RADIO ====================== -->
+    <section class="section section--dark radio" id="radio">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="sec-head__no">03</span>
+          <span class="sec-head__kicker">LAST NIGHT RADIO</span>
+          <span class="sec-head__rule" aria-hidden="true"></span>
+        </div>
+        <div class="radio__grid">
+          <div class="radio__intro">
+            <h2 class="display reveal">把音量，<br><em>调到 2027。</em></h2>
+            <p class="section-lead reveal" style="--delay:.08s">三首原创 BGM，全部由浏览器实时合成，不加载任何外部音频文件。从热身到零点后的余温，都给你配好了。</p>
+            <div class="radio__hint reveal" style="--delay:.14s">
+              <span class="radio__hint-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4Zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4Zm-2.5-8.8v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6Z" fill="currentColor"/></svg></span>
+              <span>点击任意曲目即可播放；切换页面后，播放器会记住你的歌单和音量。</span>
+            </div>
+          </div>
+
+          <div class="tracklist reveal" id="homeTracks" style="--delay:.1s">
+            <button class="track" type="button" data-track="0" aria-pressed="false">
+              <span class="track__no">01</span>
+              <span class="track__main"><strong class="track__title">Midnight Drive</strong><span class="track__meta">118 BPM · NU-DISCO · 适合倒数前热身</span></span>
+              <span class="track__tags"><i>复古合成器</i><i>四拍鼓点</i></span>
+              <span class="track__eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+              <span class="track__play" aria-hidden="true"><svg class="ico-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor"/></svg><svg class="ico-pause" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg></span>
+            </button>
+            <button class="track" type="button" data-track="1" aria-pressed="false">
+              <span class="track__no">02</span>
+              <span class="track__main"><strong class="track__title">Glass Disco</strong><span class="track__meta">124 BPM · FRENCH HOUSE · 适合放烟花和转圈</span></span>
+              <span class="track__tags"><i>滤波和弦</i><i>霓虹舞池</i></span>
+              <span class="track__eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+              <span class="track__play" aria-hidden="true"><svg class="ico-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor"/></svg><svg class="ico-pause" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg></span>
+            </button>
+            <button class="track" type="button" data-track="2" aria-pressed="false">
+              <span class="track__no">03</span>
+              <span class="track__main"><strong class="track__title">Afterglow</strong><span class="track__meta">104 BPM · DREAM POP · 适合零点之后的拥抱</span></span>
+              <span class="track__tags"><i>梦幻合成器</i><i>松弛鼓点</i></span>
+              <span class="track__eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+              <span class="track__play" aria-hidden="true"><svg class="ico-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor"/></svg><svg class="ico-pause" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg></span>
+            </button>
+            <p class="tracklist__note">曲目会无缝循环 · 右下角播放器可切换曲目与调节音量</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================== FINALE CTA ====================== -->
+    <section class="section section--dark finale-cta" id="finale-cta">
+      <div class="container">
+        <div class="finale-banner reveal">
+          <span class="finale-banner__ghost" aria-hidden="true">00:00</span>
+          <div class="finale-banner__content">
+            <p class="kicker kicker--light">THE FINAL COUNTDOWN</p>
+            <h2>等不及零点？<br>先看一场终章烟花。</h2>
+            <p>当倒计时归零，这里会自动升起一场烟花。如果你现在就想看，我们也为你留了提前入场券。</p>
+            <div class="finale-banner__actions">
+              <button class="btn btn--light" type="button" data-open-finale>提前预览零点烟花 <svg class="icon icon--mini" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c.7 5.6 3.7 8.6 9.3 9.3C15.7 12 12.7 15 12 20.6 11.3 15 8.3 12 2.7 11.3 8.3 10.6 11.3 7.6 12 2Z" fill="currentColor"/></svg></button>
+              <a class="btn btn--ghost-light" href="fireworks.html">去烟花实验室自己放</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ====================== FOOTER ====================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a class="logo" href="index.html" aria-label="LAST NIGHT 2027 首页">
+            <span class="logo__mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 1.5c.8 6 4.5 9.7 10.5 10.5C16.5 12.8 12.8 16.5 12 22.5 11.2 16.5 7.5 12.8 1.5 12 7.5 11.2 11.2 7.5 12 1.5Z" fill="currentColor"/></svg></span>
+            <span class="logo__text">LAST NIGHT</span>
+            <span class="logo__year">2027</span>
+          </a>
+          <p>一场发生在浏览器里的跨年派对。<br>没有年终总结，只有烟花、音乐和一点点好运。</p>
+        </div>
+        <div class="footer__cols">
+          <div class="footer__col">
+            <span class="footer__label">EXPLORE</span>
+            <a href="index.html">首页</a>
+            <a href="wishes.html">2027 登机牌</a>
+            <a href="fireworks.html">烟花实验室</a>
+            <a href="arcade.html">跨年游乐场</a>
+            <a href="quiz.html">跨年人格测试</a>
+          </div>
+          <div class="footer__col">
+            <span class="footer__label">TONIGHT</span>
+            <a href="index.html#schedule">今晚时间表</a>
+            <a href="index.html#radio">今晚歌单</a>
+            <a href="wishes.html#wall">愿望墙</a>
+            <a href="arcade.html#wheel">好运转盘</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer__word" aria-hidden="true">SEE YOU IN 2027</div>
+      <div class="footer__bottom">
+        <span>© 2026—2027 LAST NIGHT · 跨年特别企划</span>
+        <span>音乐、烟花与彩纸均由浏览器实时生成 · 建议佩戴耳机</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ====================== MIDNIGHT OVERLAY ====================== -->
+  <div class="midnight" id="midnight" role="dialog" aria-modal="true" aria-labelledby="midnightTitle" aria-hidden="true">
+    <div class="midnight__backdrop" aria-hidden="true"></div>
+    <div class="midnight__inner">
+      <div class="midnight__content">
+        <p class="midnight__kicker">2027.01.01 · 00:00 · HAPPY NEW YEAR</p>
+        <div class="midnight__year" aria-hidden="true">2027</div>
+        <h2 class="midnight__title" id="midnightTitle">新年快乐<span>2027 开场了。</span></h2>
+        <p class="midnight__sub" id="midnightSub">愿你的 2027，比昨晚的烟花更亮。</p>
+        <p class="midnight__en">HELLO, 2027 · THE NIGHT IS STILL YOUNG</p>
+        <div class="midnight__actions">
+          <button class="btn btn--primary" id="midnightAgain" type="button">再看一场烟花 <svg class="icon icon--mini" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c.7 5.6 3.7 8.6 9.3 9.3C15.7 12 12.7 15 12 20.6 11.3 15 8.3 12 2.7 11.3 8.3 10.6 11.3 7.6 12 2Z" fill="currentColor"/></svg></button>
+          <button class="btn btn--ghost" id="midnightClose" type="button">回到今晚</button>
+        </div>
+        <p class="midnight__foot">LAST NIGHT 2027 · 今晚不散场</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/core.js"></script>
+  <script src="assets/fireworks.js"></script>
+  <script src="assets/home.js"></script>
+</body>
+</html>
