@@ -1,0 +1,15 @@
+Fonts used by LAST NIGHT 2027 (localized WOFF2 subsets in this folder)
+=====================================================================
+
+- Noto Sans SC (400, 500, 900)
+- Space Grotesk (400, 500, 700)
+- Anton (400)
+- Instrument Serif (400, italic 400)
+- DM Mono (400, 500)
+
+All families are published on Google Fonts under the SIL Open Font License,
+Version 1.1 (OFL-1.1). License text: https://openfontlicense.org/open-font-license-official-text/
+Sources: https://fonts.google.com/
+
+These files are unmodified glyph-range subsets downloaded from Google Fonts
+(fonts.gstatic.com) for offline use with this website.

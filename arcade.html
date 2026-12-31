@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>跨年游乐场 · LAST NIGHT 2027</title>
+  <meta name="description" content="LAST NIGHT 2027 跨年游乐场：2027 好运转盘、关键词老虎机、零点反应挑战，三个没有奖品但很好玩的小游戏。">
+  <meta name="theme-color" content="#06070d">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ffd27a'/%3E%3Cstop offset='.55' stop-color='%23ff4fa3'/%3E%3Cstop offset='1' stop-color='%237b61ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%2306070d'/%3E%3Cpath d='M32 9c1.4 10.4 7.6 16.6 18 18-10.4 1.4-16.6 7.6-18 18-1.4-10.4-7.6-16.6-18-18 10.4-1.4 16.6-7.6 18-18Z' fill='url(%23g)'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body data-page="arcade">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header__inner">
+      <a class="logo" href="index.html" aria-label="LAST NIGHT 2027 首页">
+        <span class="logo__mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 1.5c.8 6 4.5 9.7 10.5 10.5C16.5 12.8 12.8 16.5 12 22.5 11.2 16.5 7.5 12.8 1.5 12 7.5 11.2 11.2 7.5 12 1.5Z" fill="currentColor"/></svg></span>
+        <span class="logo__text">LAST NIGHT</span>
+        <span class="logo__year">2027</span>
+      </a>
+      <nav class="main-nav" aria-label="主导航">
+        <a href="index.html" data-nav="home">首页</a>
+        <a href="wishes.html" data-nav="wishes">登机牌</a>
+        <a href="fireworks.html" data-nav="fireworks">烟花实验室</a>
+        <a href="arcade.html" data-nav="arcade" class="is-active">游乐场</a>
+        <a href="quiz.html" data-nav="quiz">跨年人格</a>
+      </nav>
+      <div class="header__actions">
+        <a class="header__cta" href="quiz.html">测跨年人格 <svg class="icon icon--arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero page-hero--arcade">
+      <div class="page-hero__bg" aria-hidden="true"></div>
+      <div class="container">
+        <p class="kicker reveal">03 / MIDNIGHT ARCADE</p>
+        <h1 class="page-title reveal">手气、关键词，<br><em>和零点反应力。</em></h1>
+        <p class="page-lead reveal" style="--delay:.08s">三个没有奖品的小游戏，但赢了会开心。随便玩，别客气。</p>
+        <div class="arcade-nav reveal" style="--delay:.14s">
+          <a href="#wheel" class="is-active">01 好运转盘</a>
+          <a href="#slot">02 关键词老虎机</a>
+          <a href="#reflex">03 零点反应挑战</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================== 01 WHEEL ====================== -->
+    <section class="game game--wheel" id="wheel">
+      <div class="container game__grid">
+        <div class="game__visual reveal">
+          <div class="wheel-wrap">
+            <span class="wheel-pointer" aria-hidden="true"></span>
+            <canvas id="wheelCanvas" width="1040" height="1040" role="img" aria-label="2027 好运转盘，共十个奖项"></canvas>
+            <div class="wheel-hub" aria-hidden="true"><span>2027</span><small>SPIN</small></div>
+          </div>
+        </div>
+        <div class="game__panel reveal" style="--delay:.1s">
+          <p class="game__no">01 / SPIN THE WHEEL</p>
+          <h2>2027 好运转盘</h2>
+          <p class="game__desc">转到什么，今晚就照着做，不许赖账。先看看 2027 想给你什么见面礼。</p>
+          <div class="game-result" aria-live="polite">
+            <span class="game-result__label" id="wheelResultLabel">READY?</span>
+            <strong class="game-result__title" id="wheelResultTitle">点击下方按钮，看看 2027 先给你什么。</strong>
+            <p class="game-result__note" id="wheelResultNote">十种好运，转到哪个都不亏。</p>
+          </div>
+          <div class="game__actions">
+            <button class="btn btn--primary" id="wheelSpin" type="button">转一下 <span aria-hidden="true">↻</span></button>
+            <span class="game__count" id="wheelCount">已转 0 次</span>
+          </div>
+          <div class="game-history" id="wheelHistory" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================== 02 SLOT ====================== -->
+    <section class="game game--slot" id="slot">
+      <div class="container game__grid game__grid--reverse">
+        <div class="game__panel reveal">
+          <p class="game__no">02 / VIBE SLOT</p>
+          <h2>2027 关键词老虎机</h2>
+          <p class="game__desc">拉一下，摇出三个词，组成你新一年的玄学关键词。信不信由你，反正很好玩。</p>
+          <div class="game-result game-result--slot" aria-live="polite">
+            <span class="game-result__label" id="slotResultLabel">YOUR 2027 KEYWORDS</span>
+            <strong class="game-result__title" id="slotResultTitle">还没摇，先保留一点神秘感。</strong>
+            <p class="game-result__note" id="slotResultNote">每次三个词，共 8 × 8 × 8 种组合。</p>
+          </div>
+          <div class="game__actions">
+            <button class="btn btn--primary" id="slotSpin" type="button">摇三个关键词 <span aria-hidden="true">↻</span></button>
+            <button class="btn btn--ghost btn--sm" id="slotCopy" type="button" disabled>复制关键词</button>
+          </div>
+        </div>
+        <div class="game__visual reveal" style="--delay:.1s">
+          <div class="slot-machine" id="slotMachine" aria-hidden="true">
+            <div class="slot-machine__top"><span>LAST NIGHT</span><span class="slot-machine__lights"><i></i><i></i><i></i><i></i><i></i></span><span>LUCKY 2027</span></div>
+            <div class="slot-reels">
+              <div class="reel"><span class="reel__word" id="reel0">暴富</span></div>
+              <div class="reel"><span class="reel__word" id="reel1">自由</span></div>
+              <div class="reel"><span class="reel__word" id="reel2">不内耗</span></div>
+            </div>
+            <div class="slot-machine__bottom"><span>PULL THE VIBE</span><span>2026 → 2027</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================== 03 REFLEX ====================== -->
+    <section class="game game--reflex" id="reflex">
+      <div class="container game__grid">
+        <div class="game__visual reveal">
+          <button class="reflex-pad" id="reflexPad" type="button" data-state="idle" aria-label="零点反应挑战：点击开始">
+            <span class="reflex-pad__ring" aria-hidden="true"></span>
+            <span class="reflex-pad__kicker" id="reflexKicker">READY?</span>
+            <strong class="reflex-pad__main" id="reflexMain">准备好了吗？</strong>
+            <span class="reflex-pad__sub" id="reflexSub">点击开始挑战</span>
+          </button>
+        </div>
+        <div class="game__panel reveal" style="--delay:.1s">
+          <p class="game__no">03 / MIDNIGHT REFLEX</p>
+          <h2>零点反应挑战</h2>
+          <p class="game__desc">模拟零点那一秒：等画面变绿，立刻按下。看看你的手速配不配得上新年第一束烟花。</p>
+          <div class="reflex-stats">
+            <div class="stat">
+              <span class="stat__label">BEST RECORD / 最佳反应</span>
+              <span class="stat__value"><b id="reflexBest">--</b> ms</span>
+            </div>
+            <div class="stat">
+              <span class="stat__label">LAST RANK / 上次称号</span>
+              <span class="stat__value stat__value--text" id="reflexRank">还没挑战</span>
+            </div>
+          </div>
+          <p class="game__tip">手别抖，呼吸放慢。抢跑会被记录在案（并没有）。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a class="logo" href="index.html" aria-label="LAST NIGHT 2027 首页">
+            <span class="logo__mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 1.5c.8 6 4.5 9.7 10.5 10.5C16.5 12.8 12.8 16.5 12 22.5 11.2 16.5 7.5 12.8 1.5 12 7.5 11.2 11.2 7.5 12 1.5Z" fill="currentColor"/></svg></span>
+            <span class="logo__text">LAST NIGHT</span>
+            <span class="logo__year">2027</span>
+          </a>
+          <p>一场发生在浏览器里的跨年派对。<br>没有年终总结，只有烟花、音乐和一点点好运。</p>
+        </div>
+        <div class="footer__cols">
+          <div class="footer__col">
+            <span class="footer__label">EXPLORE</span>
+            <a href="index.html">首页</a>
+            <a href="wishes.html">2027 登机牌</a>
+            <a href="fireworks.html">烟花实验室</a>
+            <a href="arcade.html">跨年游乐场</a>
+            <a href="quiz.html">跨年人格测试</a>
+          </div>
+          <div class="footer__col">
+            <span class="footer__label">TONIGHT</span>
+            <a href="index.html#schedule">今晚时间表</a>
+            <a href="index.html#radio">今晚歌单</a>
+            <a href="wishes.html#wall">愿望墙</a>
+            <a href="arcade.html#wheel">好运转盘</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer__word" aria-hidden="true">SEE YOU IN 2027</div>
+      <div class="footer__bottom">
+        <span>© 2026—2027 LAST NIGHT · 跨年特别企划</span>
+        <span>音乐、烟花与彩纸均由浏览器实时生成 · 建议佩戴耳机</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/core.js"></script>
+  <script src="assets/arcade.js"></script>
+</body>
+</html>
